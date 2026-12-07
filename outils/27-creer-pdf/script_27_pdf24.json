@@ -1,0 +1,26 @@
+{
+ "numero": "27",
+ "titre": "Créer un PDF",
+ "version": "2 – avec PDF24 Creator (consigne de Michel du 07/12/2026)",
+ "marges": {"intro": 1.5, "logiciel": 2, "ouvrir": 2, "fichier": 3, "imprimante": 3, "imprimer": 2, "assistant": 3, "dossier": 3, "nom": 3, "retrouver": 3, "raccourci": 2, "enligne": 2},
+ "scenes": [
+  {"id": "titre", "narration": "Créer un PDF, avec PDF24.", "caption": ""},
+  {"id": "intro", "narration": "Un PDF, c'est comme une photocopie de votre document. Il ne bouge plus, et il s'ouvre sur tous les ordinateurs et les téléphones. C'est pratique pour l'envoyer par mail.", "caption": "Un PDF, c'est une photocopie"},
+  {"id": "logiciel", "narration": "Nous utilisons PDF24 Creator, un logiciel gratuit. Il s'installe une seule fois, depuis le site officiel de PDF24. Espace 19 peut vous aider.", "caption": "Le logiciel gratuit PDF24 Creator"},
+  {"id": "ouvrir", "narration": "Ouvrez d'abord votre document. Ici, une liste de courses, dans le Bloc-notes.", "caption": "1. Ouvrez votre document"},
+  {"id": "fichier", "narration": "Cliquez sur Fichier, en haut à gauche, puis sur Imprimer.", "caption": "2. « Fichier », puis « Imprimer »"},
+  {"id": "imprimante", "narration": "Une fenêtre s'ouvre. Cliquez sur la liste des imprimantes. Puis choisissez PDF24.", "caption": "3. Choisissez « PDF24 »"},
+  {"id": "imprimer", "narration": "Cliquez sur le bouton Imprimer. Pas de panique : rien ne sort de votre imprimante. C'est normal !", "caption": "4. Cliquez sur « Imprimer »"},
+  {"id": "assistant", "narration": "L'assistant PDF24 s'ouvre. Cliquez sur Enregistrer, avec la petite disquette.", "caption": "5. Assistant PDF24 : « Enregistrer »"},
+  {"id": "dossier", "narration": "Une fenêtre d'enregistrement s'ouvre. À gauche, cliquez sur Documents.", "caption": "6. Choisissez « Documents »"},
+  {"id": "nom", "narration": "Dans la case du nom, tapez un nom facile. Par exemple : Ma liste. Puis cliquez sur Enregistrer.", "caption": "7. Un nom, puis « Enregistrer »"},
+  {"id": "retrouver", "narration": "Pour retrouver votre PDF, ouvrez l'Explorateur de fichiers, puis Documents. Le voici ! Bravo !", "caption": "8. Retrouvez votre PDF"},
+  {"id": "raccourci", "narration": "Bon à savoir : les touches Contrôle et P, appuyées ensemble, ouvrent aussi la fenêtre pour imprimer.", "caption": "Bon à savoir : Ctrl + P"},
+  {"id": "enligne", "narration": "Vous ne pouvez rien installer ? Le site PDF24 Tools crée aussi des PDF, sur internet.", "caption": "Bon à savoir : PDF24 Tools"},
+  {"id": "pause1", "narration": "Mettez la vidéo en pause, et essayez sur votre ordinateur.", "caption": ""},
+  {"id": "exercice", "narration": "À vous de jouer ! Ouvrez votre liste de courses, et créez un PDF dans Documents. Mettez la vidéo en pause.", "caption": "Exercice"},
+  {"id": "attente", "narration": "", "caption": ""},
+  {"id": "solution", "narration": "Voici la solution. Cliquez sur Fichier, puis Imprimer. Choisissez PDF24, puis Imprimer. Dans l'assistant, cliquez sur Enregistrer. Cliquez sur Documents, tapez un nom, puis Enregistrer.", "caption": "Solution"},
+  {"id": "resume", "narration": "Retenez bien : Fichier, Imprimer, PDF24, puis Enregistrer. À bientôt à Espace 19 !", "caption": ""}
+ ]
+}

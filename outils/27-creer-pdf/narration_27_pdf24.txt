@@ -1,0 +1,33 @@
+Créer un PDF, avec PDF24.
+
+Un PDF, c'est comme une photocopie de votre document. Il ne bouge plus, et il s'ouvre sur tous les ordinateurs et les téléphones. C'est pratique pour l'envoyer par mail.
+
+Nous utilisons PDF24 Creator, un logiciel gratuit. Il s'installe une seule fois, depuis le site officiel de PDF24. Espace 19 peut vous aider.
+
+Ouvrez d'abord votre document. Ici, une liste de courses, dans le Bloc-notes.
+
+Cliquez sur Fichier, en haut à gauche, puis sur Imprimer.
+
+Une fenêtre s'ouvre. Cliquez sur la liste des imprimantes. Puis choisissez PDF24.
+
+Cliquez sur le bouton Imprimer. Pas de panique : rien ne sort de votre imprimante. C'est normal !
+
+L'assistant PDF24 s'ouvre. Cliquez sur Enregistrer, avec la petite disquette.
+
+Une fenêtre d'enregistrement s'ouvre. À gauche, cliquez sur Documents.
+
+Dans la case du nom, tapez un nom facile. Par exemple : Ma liste. Puis cliquez sur Enregistrer.
+
+Pour retrouver votre PDF, ouvrez l'Explorateur de fichiers, puis Documents. Le voici ! Bravo !
+
+Bon à savoir : les touches Contrôle et P, appuyées ensemble, ouvrent aussi la fenêtre pour imprimer.
+
+Vous ne pouvez rien installer ? Le site PDF24 Tools crée aussi des PDF, sur internet.
+
+Mettez la vidéo en pause, et essayez sur votre ordinateur.
+
+À vous de jouer ! Ouvrez votre liste de courses, et créez un PDF dans Documents. Mettez la vidéo en pause.
+
+Voici la solution. Cliquez sur Fichier, puis Imprimer. Choisissez PDF24, puis Imprimer. Dans l'assistant, cliquez sur Enregistrer. Cliquez sur Documents, tapez un nom, puis Enregistrer.
+
+Retenez bien : Fichier, Imprimer, PDF24, puis Enregistrer. À bientôt à Espace 19 !

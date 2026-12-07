@@ -77,6 +77,17 @@
   #bimp:hover { background:#1a7ad4; }
   #pd .autre2 { position:absolute; left:210px; bottom:22px; width:170px; height:46px; border-radius:6px; background:#fff; border:2px solid #aab0bc; display:flex; align-items:center; justify-content:center; }
   #pd .autre2 .gris { width:80px; }
+  /* assistant PDF24 (dessiné, sans logo) */
+  #assist { position:absolute; left:120px; top:20px; width:860px; height:500px; background:#f8f8fa; border:2px solid #8c96aa; border-radius:12px; box-shadow:0 12px 34px rgba(0,0,0,.5); display:none; z-index:7; overflow:hidden; }
+  #assist .tt { height:48px; background:#eceef3; display:flex; align-items:center; gap:12px; padding:0 16px; font-size:20px; font-weight:600; }
+  #assist .tt .x { margin-left:auto; cursor:pointer; font-size:22px; padding:4px 10px; }
+  #assist .feuille { position:absolute; left:60px; top:80px; width:300px; height:380px; background:#fff; border:1px solid #aab0bc; box-shadow:5px 6px 0 #c3c8d2; padding:26px; font-size:19px; line-height:1.7; }
+  #assist .bts { position:absolute; right:30px; top:76px; width:290px; }
+  #assist .bts div { height:58px; border-radius:8px; margin-bottom:14px; background:#fff; border:2px solid #bec3cd; display:flex; align-items:center; gap:14px; padding:0 16px; cursor:pointer; }
+  #assist .bts div i { width:28px; height:28px; border-radius:6px; background:#cdd2dc; flex:none; }
+  #assist #bsave { background:#0067C0; border-color:#0067C0; color:#fff; font-size:23px; font-weight:800; }
+  #assist #bsave:hover { background:#1a7ad4; }
+  #assist #bsave i { background:#fff; border-top:9px solid #0067C0; box-sizing:border-box; }
   /* surcouches communes (modèle 08) */
   .cadre { position:absolute; border:9px solid var(--jaune); border-radius:12px; pointer-events:none; animation:clign .7s steps(1) infinite; z-index:20; display:none; }
   @keyframes clign { 50% { border-color: transparent; } }
@@ -124,11 +135,18 @@
     <span class="gris gtitre"></span>
     <div id="liste"><span class="imp"></span><span class="gris" style="width:180px"></span><span class="fl">⌄</span></div>
     <div id="opts"><div id="o-imp1"><span class="imp"></span><span class="gris" style="width:160px"></span></div>
-      <div id="o-pdf"><span class="pdf"></span>Microsoft Print to PDF</div>
+      <div id="o-pdf"><span class="pdf"></span>PDF24</div>
       <div id="o-imp2"><span class="imp"></span><span class="gris" style="width:200px"></span></div></div>
     <div class="regl"><div></div><div></div><div></div></div>
     <div id="apercu"><div class="feuille">du pain<br>du lait<br>des pommes</div></div>
     <div id="bimp">Imprimer</div><div class="autre2"><span class="gris"></span></div>
+  </div>
+  <div id="assist">
+    <div class="tt"><span class="imp" style="background:#962028"></span>Assistant PDF24<span class="x" id="a-croix" title="Fermer">✕</span></div>
+    <div class="feuille">du pain<br>du lait<br>des pommes</div>
+    <div class="bts"><div id="bsave"><i></i>Enregistrer</div>
+      <div class="a-o"><i></i><span class="gris" style="width:110px"></span></div><div class="a-o"><i></i><span class="gris" style="width:140px"></span></div>
+      <div class="a-o"><i></i><span class="gris" style="width:90px"></span></div><div class="a-o"><i></i><span class="gris" style="width:125px"></span></div></div>
   </div>
   <div id="dlg">
     <div class="titre"></div>
@@ -143,7 +161,7 @@
   <svg id="curseur" viewBox="0 0 20 32"><path d="M1 1 L1 26 L7 20 L12 31 L16 29 L11 19 L19 19 Z" fill="#fff" stroke="#000" stroke-width="2"/></svg>
 
   <div id="accueil"><div class="carte">
-    <h3>Créer un PDF</h3>
+    <h3>Créer un PDF avec PDF24</h3>
     <p>D'abord, regardez la démonstration.<br>Ensuite, c'est vous qui faites l'exercice.</p>
     <button class="gros" id="b-demo">▶ Voir la démonstration</button>
     <button class="gros sec" id="b-exo">Passer à l'exercice</button>
@@ -180,13 +198,13 @@
   const ouvert = id => $(id).style.display !== 'none' && $(id).style.display !== '';
 
   function reset() {
-    ['menu', 'fm', 'dlg', 'pd', 'opts'].forEach(x => vu(x, false));
+    ['menu', 'fm', 'dlg', 'pd', 'opts', 'assist'].forEach(x => vu(x, false));
     vu('np', true); $('zone').value = TEXTE; $('nom').value = '';
     $('onglet').textContent = 'Courses.txt'; $('fichier').classList.remove('ouvert'); $('liste').classList.remove('ouvert');
     docsChoisi = false; pdfChoisi = false; $('docs').classList.remove('choisi'); contenu(); liste();
   }
   function liste() {
-    $('liste').innerHTML = pdfChoisi ? '<span class="pdf"></span>Microsoft Print to PDF<span class="fl">⌄</span>'
+    $('liste').innerHTML = pdfChoisi ? '<span class="pdf"></span>PDF24<span class="fl">⌄</span>'
       : '<span class="imp"></span><span class="gris" style="width:180px"></span><span class="fl">⌄</span>';
   }
   function contenu() {
@@ -221,7 +239,8 @@
   const ouvrirListe = () => { vu('opts', true); $('liste').classList.add('ouvert'); };
   const fermerListe = () => { vu('opts', false); $('liste').classList.remove('ouvert'); };
   const choisirPdf = () => { pdfChoisi = true; fermerListe(); liste(); };
-  const lancer = () => { vu('pd', false); vu('dlg', true); };
+  const lancer = () => { vu('pd', false); vu('assist', true); };
+  const ouvrirEnr = () => { vu('assist', false); vu('dlg', true); };
   const choisirDocs = () => { docsChoisi = true; $('docs').classList.add('choisi'); contenu(); };
   const sauver = () => { vu('dlg', false); };
 
@@ -237,8 +256,9 @@
     pas("Votre liste de courses est ouverte. Cliquez sur « Fichier », en haut à gauche…", () => $('fichier'), ouvrirFm);
     pas("… puis sur « Imprimer ».", () => $('imprimer'), ouvrirPd);
     pas("Une fenêtre s'ouvre. Cliquez sur la liste des imprimantes.", () => $('liste'), ouvrirListe);
-    pas("Choisissez « Microsoft Print to PDF ».", () => $('o-pdf'), choisirPdf);
+    pas("Choisissez « PDF24 ».", () => $('o-pdf'), choisirPdf);
     pas("Cliquez sur « Imprimer ». Rien ne sort de l'imprimante : c'est normal !", () => $('bimp'), lancer, P + 1000);
+    pas("L'assistant PDF24 s'ouvre. Cliquez sur « Enregistrer », avec la petite disquette.", () => $('bsave'), ouvrirEnr);
     pas("Une fenêtre d'enregistrement s'ouvre. À gauche, cliquez sur « Documents ».", () => $('docs'), choisirDocs);
     pas("Tapez un nom facile, par exemple « Ma liste ».", () => $('nom'), () => taper($('nom'), 'Ma liste', 1200));
     pas("Cliquez sur « Enregistrer ». Votre PDF est rangé dans « Documents » !", () => $('benr'), sauver, P + 1000);
@@ -248,7 +268,7 @@
     stop(); mode = 'demo'; $('accueil').style.display = 'none'; reset(); $('essais').textContent = 'Démonstration';
     cur.style.transition = 'none'; cur.style.left = '600px'; cur.style.top = '250px'; cur.style.display = 'block';
     setTimeout(() => cur.style.transition = '', 50);
-    scenario(false, () => { dire("Fichier, Imprimer, Microsoft Print to PDF, puis Enregistrer. À vous maintenant !"); plus_tard(4500, () => { cur.style.display = 'none'; exercice(); }); });
+    scenario(false, () => { dire("Fichier, Imprimer, PDF24, Imprimer, puis Enregistrer. À vous maintenant !"); plus_tard(4500, () => { cur.style.display = 'none'; exercice(); }); });
   }
 
   // ---------- exercice ----------
@@ -279,7 +299,7 @@
   }));
   $('fichier').addEventListener('click', e => {
     if (!exo()) return; e.stopPropagation();
-    if (ouvert('pd') || ouvert('dlg')) return;
+    if (ouvert('pd') || ouvert('dlg') || ouvert('assist')) return;
     if (ouvert('fm')) { fermerFm(); return; }
     ouvrirFm(); dire("Cliquez sur « Imprimer ».");
   });
@@ -291,22 +311,29 @@
   $('fm').addEventListener('click', e => e.stopPropagation());
   $('np').addEventListener('click', e => { if (exo() && ouvert('fm') && !e.target.closest('#fichier')) fermerFm(); });
   document.addEventListener('keydown', e => {
-    if (exo() && e.ctrlKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); if (!ouvert('pd') && !ouvert('dlg')) demanderImp(); }
+    if (exo() && e.ctrlKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); if (!ouvert('pd') && !ouvert('dlg') && !ouvert('assist')) demanderImp(); }
   });
   $('liste').addEventListener('click', e => {
     if (!exo()) return; e.stopPropagation();
     if (ouvert('opts')) { fermerListe(); return; }
-    ouvrirListe(); dire("Choisissez « Microsoft Print to PDF ».");
+    ouvrirListe(); dire("Choisissez « PDF24 ».");
   });
   $('o-pdf').addEventListener('click', e => { if (!exo()) return; e.stopPropagation(); choisirPdf(); dire("Très bien ! Cliquez maintenant sur le bouton « Imprimer », en bas."); });
   ['o-imp1', 'o-imp2'].forEach(id => $(id).addEventListener('click', e => {
     if (!exo()) return; e.stopPropagation(); fermerListe(); pdfChoisi = false; liste();
-    echec("Ça, c'est une vraie imprimante. Rouvrez la liste et choisissez « Microsoft Print to PDF ».");
+    echec("Ça, c'est une vraie imprimante. Rouvrez la liste et choisissez « PDF24 ».");
   }));
   $('bimp').addEventListener('click', () => {
     if (!exo()) return;
-    if (!pdfChoisi) { echec("Attention : avec cette imprimante, une feuille sortirait ! Choisissez d'abord « Microsoft Print to PDF » dans la liste."); return; }
-    lancer(); dire("Rien ne sort de l'imprimante : c'est normal ! À gauche, cliquez sur « Documents ».");
+    if (!pdfChoisi) { echec("Attention : avec cette imprimante, une feuille sortirait ! Choisissez d'abord « PDF24 » dans la liste."); return; }
+    lancer(); dire("Rien ne sort de l'imprimante : c'est normal ! L'assistant PDF24 s'ouvre : cliquez sur « Enregistrer », avec la petite disquette.");
+  });
+  $('bsave').addEventListener('click', () => { if (!exo()) return; ouvrirEnr(); dire("Une fenêtre d'enregistrement s'ouvre. À gauche, cliquez sur « Documents »."); });
+  document.querySelectorAll('#assist .a-o').forEach(b => b.addEventListener('click', () => {
+    if (!exo()) return; echec("Ce n'est pas ce bouton. Cliquez sur « Enregistrer », le bouton bleu avec la petite disquette.");
+  }));
+  $('a-croix').addEventListener('click', () => {
+    if (!exo()) return; echec("Si vous fermez l'assistant, le PDF n'est pas créé. Cliquez plutôt sur « Enregistrer ».");
   });
   $('docs').addEventListener('click', () => {
     if (!exo()) return;
