@@ -1,0 +1,21 @@
+{
+ "numero": "28",
+ "titre": "Lire un QR code avec son smartphone",
+ "marges": {"intro": 1.5, "ouvrir": 3, "viser": 3, "lien": 3, "android": 3, "piege": 2.5, "adresse": 2.5, "reflexe": 2.5, "solution": 3},
+ "scenes": [
+  {"id": "titre", "narration": "Lire un QR code avec son smartphone.", "caption": ""},
+  {"id": "intro", "narration": "Un QR code, c'est ce petit carré noir et blanc, rempli de points. On le trouve sur une affiche, un courrier ou un menu. Il cache l'adresse d'un site internet. Votre téléphone sait le lire : on dit aussi flasher un QR code.", "caption": "Qu'est-ce qu'un QR code ?"},
+  {"id": "ouvrir", "narration": "Première étape : ouvrez l'appareil photo de votre téléphone, comme pour prendre une photo. C'est pareil sur iPhone et sur Android.", "caption": "1. Ouvrir l'appareil photo"},
+  {"id": "viser", "narration": "Deuxième étape : visez le QR code. Il doit être entier sur l'écran. Tenez le téléphone immobile, à une vingtaine de centimètres. Inutile d'appuyer sur le bouton photo.", "caption": "2. Viser le QR code"},
+  {"id": "lien", "narration": "Troisième étape : un lien apparaît sur l'écran. Touchez ce lien avec le doigt. Le site s'ouvre. Bravo !", "caption": "3. Toucher le lien"},
+  {"id": "android", "narration": "Sur certains téléphones Android, rien n'apparaît ? Pas de panique. Ouvrez Google Lens : c'est l'icône appareil photo, dans la barre de recherche Google. Visez le QR code, puis touchez le résultat.", "caption": "Android : si rien n'apparaît"},
+  {"id": "pause1", "narration": "Mettez la vidéo en pause, et essayez avec un QR code près de chez vous.", "caption": ""},
+  {"id": "piege", "narration": "Attention : certains QR codes sont des pièges. Un escroc peut coller un faux QR code par-dessus le vrai, par exemple sur un parcmètre. Voici un exemple inventé.", "caption": "Prudence !"},
+  {"id": "adresse", "narration": "Avant de toucher le lien, lisez l'adresse du site. Si elle est bizarre, ou si on vous demande de payer ou de donner vos codes, arrêtez-vous.", "caption": "Lire l'adresse avant de toucher"},
+  {"id": "reflexe", "narration": "Le bon réflexe : un QR code collé en autocollant, ou reçu d'un inconnu ? Ne le lisez pas. Dans le doute, ne faites rien et demandez conseil.", "caption": "Le bon réflexe"},
+  {"id": "exercice", "narration": "À vous de jouer ! Voici deux liens, apparus après la lecture d'un QR code. Lequel est douteux ? Mettez la vidéo en pause.", "caption": "Exercice"},
+  {"id": "attente", "narration": "", "caption": ""},
+  {"id": "solution", "narration": "Voici la solution. Le deuxième lien est douteux : son adresse est bizarre, et il demande de payer tout de suite. On ne le touche pas.", "caption": "Solution"},
+  {"id": "resume", "narration": "Ouvrir l'appareil photo, viser le QR code, toucher le lien. Et avant de toucher, lire l'adresse. Bravo ! À bientôt à Espace 19 !", "caption": ""}
+ ]
+}
